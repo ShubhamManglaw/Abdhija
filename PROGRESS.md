@@ -4,7 +4,7 @@ Update this every session. `plan.md` says where the project is going; this file 
 
 ## Next task
 
-**Milestone M0, task 1** in `plan.md`: put the workspace under Git.
+**Milestone M1, task 1** in `plan.md`: a service that returns the latest depth. The user is answering the three planning questions first. Day-by-day plan: `docs/tracker.png`, drawn from `docs/tracker.csv` by `scripts/make_tracker.py`.
 
 ## Verified state (31 December 2026)
 
@@ -22,11 +22,8 @@ The last three were checked by Claude, running both nodes for about 30 s on `ROS
 
 ## Known problems
 
-- **Both nodes crash on shutdown.** On SIGINT they end with `RCLError: rcl_shutdown already called`. This is M0 task 2.
 - **The monitor is silent if the publisher dies.** It cannot tell "depth is steady" from "sensor is dead". This is M1 task 3.
-- `ament_flake8` reports 19 style errors in `auv_basics`.
 - `package.xml` and `setup.py` still have `TODO` for description and licence.
-- Demo `talker` and `listener` were still running at 17:05, along with both AUV nodes. Stop each with Ctrl+C in its terminal.
 
 ## Not installed on this Ubuntu system
 
@@ -59,6 +56,7 @@ Code the AI wrote that the user should be able to rebuild alone. Nothing yet.
 
 - **2026-12-31**: Reviewed the handoff plan against the machine. Verified thresholds and saturation. Found the shutdown crash. Created `CLAUDE.md`, `plan.md`, this file and the backup script.
 - **2026-12-31**: Reworked `plan.md` around a simulated SAUVC mission. Read the 2027 rulebook (2027.6.1). The user then clarified that 2027 is a benchmark and the simulator is a long-term team asset; plan updated.
+- **2026-12-31**: M0 done. The user set up Git and GitHub, found and fixed the double shutdown (`8d2569f`), and cleared all flake8 errors (`261530c`). Checked: both nodes exit without a traceback; flake8 reports no problems.
 
 ## Hours
 

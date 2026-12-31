@@ -1,0 +1,33 @@
+date,milestone,task,done_when,status
+2026-12-31,M0,"Git, shutdown crash, code style","Clean exit, 0 style errors",done
+2027-01-01,M1.1,"First service: ask for the depth","Right depth; fails safely with no data",todo
+2027-01-02,M1.2,"Parameters: change limits at launch","Bad limits are rejected",todo
+2027-01-03,M1.3,"Stale data: notice a dead sensor","Kill publisher: error, then recovers",todo
+2027-01-04,M1.4,"Launch file; topic vs service vs action","One command starts both nodes",todo
+2027-01-05,M2,"Unit tests; record and replay a bag","colcon test passes",todo
+2027-01-06,SIM,"Install Gazebo and ArduSub SITL","Vehicle appears and dives",todo
+2027-01-07,SIM,"Does depth reach ArduSub? + review","GATE: simulator chosen",todo
+2027-01-08,M3.1,"ArduSub SITL with QGroundControl","QGC shows the vehicle live",todo
+2027-01-09,M3.2,"Read heartbeat, depth, heading in Python","Values match QGC",todo
+2027-01-10,M3.3,"MAVROS: real SITL depth into ROS","Link loss is detected",todo
+2027-01-11,M4.1,"Draw states, timeouts and aborts","Diagram covers every failure",todo
+2027-01-12,M4.2,"Code the state machine","Dive and hold heading works",todo
+2027-01-13,M4.2,"Full qualification run in SITL","5 runs in a row complete",todo
+2027-01-14,M4.3,"Inject failures + review","GATE: run ends safely every time",todo
+2027-01-15,M5.1,"Pool, gate, flares, drums from a file","Resize a prop with no code edit",todo
+2027-01-16,M5.2,"Front and down cameras","Images visible in ROS",todo
+2027-01-17,M5.3,"Turn a pixel into a bearing","Within 3 degrees at 5 positions",todo
+2027-01-18,M5.4,"Referee scoring and its tests","Rulebook examples score correctly",todo
+2027-01-19,M6.1,"Find gate and flare with OpenCV","Gate found in the arena",todo
+2027-01-20,M6.2,"YOLO only where OpenCV fails","Works on real images too",todo
+2027-01-21,M6.3,"Haze and tint tests + review","GATE: detection measured",todo
+2027-01-22,M7.1,"Find, align and pass the gate","Passes from random starts",todo
+2027-01-23,M7.2,"Avoid the orange flare","No contact; gate still passes",todo
+2027-01-24,M7.3,"Find the mat and blue drum","Centres above the drum",todo
+2027-01-25,M7.3,"Drop the ball, then surface","Full mission runs once",todo
+2027-01-26,M7,"10 scored runs, random layouts","8 gates, 6 drums, 0 flare hits",todo
+2027-01-27,TEAM,"Teammate installs and runs it","Scored run without your help",todo
+2027-01-28,M8,"Run it from the Jetson + review","GATE: FPS and latency logged",todo
+2027-01-29,SPARE,"Catch up on unfinished work","Nothing left half done",todo
+2027-01-30,SPARE,"Record the demo video","Video shows a full run",todo
+2027-01-31,SPARE,"Write-up and freeze","Pushed and tagged on GitHub",todo
