@@ -1,0 +1,5 @@
+# Ask for the latest depth. The request is empty.
+---
+bool success      # false: no valid depth, ignore depth_m
+string message    # reason when success is false
+float32 depth_m   # metres below the surface, positive down

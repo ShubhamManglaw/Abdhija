@@ -1,7 +1,7 @@
+from auv_interfaces.srv import GetDepth
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32
-from std_srvs.srv import Trigger
 
 
 class DepthMonitor(Node):
@@ -14,7 +14,7 @@ class DepthMonitor(Node):
             10
         )
         self.service = self.create_service(
-            Trigger,
+            GetDepth,
             '/auv/get_depth',
             self.get_depth_callback
         )
@@ -29,14 +29,13 @@ class DepthMonitor(Node):
             self.get_logger().warn(f'WARNING: Depth exceeded 3.0 m ({self.latest_depth:.1f} m).')
 
     def get_depth_callback(self, request, response):
-        # TODO 3: if there is no depth yet, set success to False and say why
         if self.latest_depth is None:
             response.success = False
             response.message = 'No depth data available yet'
-        # TODO 4: otherwise, set success to True and put the depth in message
         else:
             response.success = True
             response.message = f'{self.latest_depth:.1f} m'
+            response.depth_m = self.latest_depth
         return response
 
 
