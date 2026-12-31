@@ -1,0 +1,26 @@
+# colcon output: rebuilt from src/ with `colcon build`
+/build/
+/install/
+/log/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Private: AI chats and attached files
+/HANDOFF.md
+/docs/archive/chats/
+/docs/archive/attachments/
+
+# Secrets
+.env
+
+# Large generated files: ROS recordings and trained models
+*.mcap
+*.db3
+*.pt
+*.onnx
+
+# Editor settings
+.vscode/

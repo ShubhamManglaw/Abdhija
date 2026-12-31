@@ -1,0 +1,70 @@
+# Progress log
+
+Update this every session. `plan.md` says where the project is going; this file says where it is.
+
+## Next task
+
+**Milestone M0, task 1** in `plan.md`: put the workspace under Git.
+
+## Verified state (31 December 2026)
+
+| Item | Evidence |
+|---|---|
+| Laptop runs **native Ubuntu 24.04.5**, not WSL2 | `systemd-detect-virt` prints `none`; root is ext4 on `nvme0n1p2` |
+| GPU has 8 GB VRAM (RTX 5060 series) | `nvidia-smi` |
+| ROS 2 Jazzy, colcon, RViz2 and rosbag2 are installed | `ros2` and `colcon` on PATH; `dpkg -l` |
+| `/auv/depth` works: `Float32`, 1 publisher, 1 subscriber, 2 Hz | `ros2 topic info` and `hz`, run by the user |
+| Monitor warns above 3.0 m | No warning at 3.0; first warning at 3.1 |
+| Monitor errors above 4.5 m | Still a warning at 4.5; first error at 4.6 |
+| Publisher stops at 5.0 m | 9 consecutive 5.0 m readings, none higher |
+
+The last three were checked by Claude, running both nodes for about 30 s on `ROS_DOMAIN_ID=77`.
+
+## Known problems
+
+- **Both nodes crash on shutdown.** On SIGINT they end with `RCLError: rcl_shutdown already called`. This is M0 task 2.
+- **The monitor is silent if the publisher dies.** It cannot tell "depth is steady" from "sensor is dead". This is M1 task 3.
+- `ament_flake8` reports 19 style errors in `auv_basics`.
+- `package.xml` and `setup.py` still have `TODO` for description and licence.
+- Demo `talker` and `listener` were still running at 17:05, along with both AUV nodes. Stop each with Ctrl+C in its terminal.
+
+## Not installed on this Ubuntu system
+
+Gazebo, `ros_gz`, MAVROS, pymavlink, `depthai-ros`. No Isaac Sim or Stonefish files were found by name; the Isaac Sim install you reported was in WSL.
+
+## Open questions for the user
+
+1. Which of these are physically in hand and working: Pixhawk 6X, OAK-D Lite, depth sensor, thrusters, hull? Not needed for January, but it decides when M9 can start.
+2. Is a pool available from February?
+3. Which teammate can do the handover check in the last week of January?
+
+Answered on 31 December: deadline is one month at 35 h a week; the Jetson Orin Nano goes on the AUV; the lab PC does heavy simulation; the target is SAUVC, then RoboSub, then defence-relevant missions.
+
+## Decisions
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-31 | Dropped the WSL2 workflow for the laptop | The machine runs native Ubuntu |
+| 2026-12-31 | January goal: SAUVC 2027 ready in simulation, as a benchmark. Entering 2027 is not the aim. | Set by the user |
+| 2026-12-31 | The simulator is reusable: the team uses it for SAUVC 2028, then it grows to RoboSub, then Army | Set by the user. No skipping phases. |
+| 2026-12-31 | Jetson Orin Nano is the companion computer; Pi 5 dropped | Set by the user |
+| 2026-12-31 | Proposed: ArduSub SITL plus Gazebo Harmonic, Stonefish as fallback | SAUVC needs cameras. Depends on the week 1 depth test. |
+| 2026-12-31 | Proposed: arena has all 2027 props now; the AUV does pinger, flare order and ball pickup in phase A2 | They need hydrophones, underwater communication and a gripper |
+
+## Rebuild later
+
+Code the AI wrote that the user should be able to rebuild alone. Nothing yet.
+
+## Session log
+
+- **2026-12-31**: Reviewed the handoff plan against the machine. Verified thresholds and saturation. Found the shutdown crash. Created `CLAUDE.md`, `plan.md`, this file and the backup script.
+- **2026-12-31**: Reworked `plan.md` around a simulated SAUVC mission. Read the 2027 rulebook (2027.6.1). The user then clarified that 2027 is a benchmark and the simulator is a long-term team asset; plan updated.
+
+## Hours
+
+| Week | Planned | Actual |
+|---|---|---|
+| 1: 1 to 7 Jan | 35 | |
+| 2: 8 to 14 Jan | 35 | |
+| 3: 15 to 21 Jan | 35 | |
+| 4: 22 to 28 Jan | 35 | |
