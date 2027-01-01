@@ -1,7 +1,7 @@
 date,milestone,task,done_when,status
 2026-12-31,M0,"Git, shutdown crash, code style","Clean exit, 0 style errors",done
-2027-01-01,M1.1,"First service: ask for the depth","Right depth; fails safely with no data",todo
-2027-01-02,M1.2,"Parameters: change limits at launch","Bad limits are rejected",todo
+2027-01-01,M1.1,"First service: ask for the depth","Right depth; fails safely with no data",done
+2027-01-02,M1.2,"Parameters: change limits at launch","Bad limits are rejected",done
 2027-01-03,M1.3,"Stale data: notice a dead sensor","Kill publisher: error, then recovers",todo
 2027-01-04,M1.4,"Launch file; topic vs service vs action","One command starts both nodes",todo
 2027-01-05,M2,"Unit tests; record and replay a bag","colcon test passes",todo
